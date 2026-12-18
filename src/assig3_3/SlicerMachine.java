@@ -12,35 +12,52 @@ public class SlicerMachine {
 	final int onionsNeededForOneSalad = 1;
 	
 	// add one cucumber into the slicer chamber
-	void addOneCucumber() {
-		if (numOfCucumbers < cucumbersNeededForOneSalad) {
-			System.out.println("adding one cucumber to the machine");
-			numOfCucumbers++;
+	synchronized void addOneCucumber() {
+		while(numOfCucumbers >= cucumbersNeededForOneSalad) {	
+			try {
+				wait();
+			}catch (InterruptedException e) { }	
 		}
+		System.out.println("adding one cucumber to the machine");
+		numOfCucumbers++;
+		notifyAll();
 	}
 
 	// add one onion into the slicer chamber
-	void addOneOnion() {
-		if (numOfOnions < onionsNeededForOneSalad) {
-			System.out.println("adding one onion to the machine");
-			numOfOnions++;
+	synchronized void addOneOnion() {
+		while(numOfOnions >= onionsNeededForOneSalad) {
+			try {
+				wait();
+			}catch (InterruptedException e) { }	
 		}
+		System.out.println("adding one onion to the machine");
+		numOfOnions++;
+		notifyAll();
 	}
 
 	// add one tomato into the slicer chamber
-	void addOneTomato() {
-		if (numOfTomatoes < tomatoesNeededForOneSalad) {
-			System.out.println("adding one tomato to the machine");
-			numOfTomatoes++;
+	synchronized void addOneTomato() {
+		while(numOfTomatoes >= tomatoesNeededForOneSalad) {
+			try {
+				wait();
+			}catch (InterruptedException e) { }	
 		}
+		System.out.println("adding one tomato to the machine");
+		numOfTomatoes++;
+		notifyAll();	
 	}
 	
 	// if there are enough vegetables in the slicer
 	// chamber, make another salad
-	void sliceVegetables() {
-		if ((numOfOnions >= onionsNeededForOneSalad) && (numOfCucumbers >= cucumbersNeededForOneSalad) && (numOfTomatoes >= tomatoesNeededForOneSalad)) {
-			makeNewSalad();
+	synchronized void sliceVegetables() {
+		while ((numOfOnions < onionsNeededForOneSalad) || (numOfCucumbers < cucumbersNeededForOneSalad) || 
+		       (numOfTomatoes < tomatoesNeededForOneSalad)) {
+			try {
+				wait();
+			} catch (InterruptedException e) { }
 		}
+		makeNewSalad();
+		notifyAll();
 	}
 
 	private void makeNewSalad() {

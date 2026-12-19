@@ -69,7 +69,7 @@ public class SlicerMachine {
 		numOfOnions = numOfOnions - onionsNeededForOneSalad;
 	}	
 	
-	int getNumOfPreparedSalads() {
+	synchronized int getNumOfPreparedSalads() {
 		return numOfPreparedSalads;
 	}
 

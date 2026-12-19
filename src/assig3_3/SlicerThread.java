@@ -10,7 +10,7 @@ public class SlicerThread extends Thread {
 		this.slicer =slicer;
 		
 	}
-	
+	@Override
 	public void run(){
 		for(int i=0;i < amount ;i++) {
 			slicer.sliceVegetables();
